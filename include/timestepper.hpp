@@ -247,6 +247,7 @@ class TimeStepper{
      * @param time Current time
      * @param Jbar Adjoint of energy 
      * @param redgrad Reduced gradient vector to update
+     * @param diff_order Switch between 1st or 2nd order penalty derivative derivatives (default 1)
      */
     void evalEnergy_diff(double time, double Jbar, Vec redgrad, int diff_order);
 
@@ -559,6 +560,7 @@ class PetscTS : public TimeStepper {
      * @param Jbar_dpdm Adjoint seed of second-order derivative variation term
      * @param Jbar_energy Adjoint seed of energy integral term
      * @param storeTrajectories Flag to store full adjoint trajectories in memory
+     * @param diff_order Switch between 1st or 2nd order penalty derivative derivatives (default 1)
      */
     void solveAdjointODE(int iinit_local, Vec rho_t0_bar, double Jbar_leakage, double Jbar_weightedcost, double Jbar_dpdm, double Jbar_energy, bool storeTrajectories, int diff_order = 1) override;
 

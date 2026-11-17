@@ -297,8 +297,10 @@ int isGuardLevel(const int i, const std::vector<size_t> &nlevels, const std::vec
       postdim *= nlevels[j];
     }
     int itest = (int) index / postdim;   // floor(i/n_post)
-    // test if this is a guard level for this oscillator
-    if (itest == static_cast<int>(nlevels[iosc]) - 1 && itest >= static_cast<int>(nessential[iosc])) {  // last energy level for system 'iosc'
+    // // A guard levels is the very last energy level for this oscillator
+    // if (itest == static_cast<int>(nlevels[iosc]) - 1 && itest >= static_cast<int>(nessential[iosc])) { 
+    // A guard level is everything above nessential[iosc] for each oscillator
+    if (itest >= static_cast<int>(nessential[iosc])){ // itest = 0,1,2,3..., nessential = 2 typically
       isGuard = 1;
       break;
     }
