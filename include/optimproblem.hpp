@@ -139,6 +139,7 @@ class OptimProblem {
   Vec brgn_rhs; ///< Cached RHS vector for BRGN residual evaluation
   Vec brgn_residual; ///< Cached Residual vector for BRGN solver
   std::vector<Vec> workvec_statespace; ///< Array of workspace vectors in the state space (one per initial condition, size = dim²-1)
+  std::vector<Vec> workvec_statespace_aux; ///< Aux Array of workspace vectors in the state space (one per initial condition, size = dim²-1)
   Vec workvec_tangentspace; ///< Workspace vector in the tangent space (size = tangent_dim)
   Vec workvec_designspace; ///< Workspace vector in the design space (size = ndesign)
   int gn_dual_ksp_baseline; ///< Baseline KSP iterations right after preconditioner formation (for adaptive update)

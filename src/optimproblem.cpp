@@ -163,8 +163,10 @@ OptimProblem::OptimProblem(const Config& config, OptimTarget* optim_target_, Tim
   MatShellSetOperation(GN_LeastSquares_MatShell, MATOP_MULT_TRANSPOSE, (void(*)(void))GN_LeastSquares_MatMultTranspose);
   // Pre-allocate workspace vectors for GN_LeastSquares_MatShell operations
   workvec_statespace.resize(ninit_local);
+  workvec_statespace_aux.resize(ninit_local);
   for (int iinit = 0; iinit < ninit_local; iinit++) {
     VecDuplicate(rho_t0_bar, &workvec_statespace[iinit]);
+    VecDuplicate(rho_t0_bar, &workvec_statespace_aux[iinit]);
   }
 
   // Create the LSQR and BRGN solvers for least-squares problem
@@ -290,8 +292,10 @@ OptimProblem::~OptimProblem() {
   // Clean up workspace vectors
   for (int iinit = 0; iinit < ninit_local; iinit++) {
     VecDestroy(&workvec_statespace[iinit]);
+    VecDestroy(&workvec_statespace_aux[iinit]);
   }
   workvec_statespace.clear();
+  workvec_statespace_aux.clear();
 }
 
 
@@ -2118,9 +2122,22 @@ void OptimProblem::apply_GN_Jacobian_Adjoint(Vec w, Vec vout, bool recover_from_
     self->recoverFromGellmannTangentSpace(w, self->workvec_statespace);
   } // otherwise takes workvec_statespace as input directly without reconstructing from the tangent space.
 
+  // Copy to aux workspace for leakage:
+  for (int iinit=0; iinit<self->ninit_local; iinit++) {
+    VecCopy(self->workvec_statespace[iinit], self->workvec_statespace_aux[iinit]);
+  }
+
   // Apply W^1/2 to workspace: W^1/2  = sqrt(2/n)(I - 1/n <V, cdot> V) -> updates workvec_statespace[iinit]
   if (project_to_gate_complement > 0) {
     self->projectToGateComplement(self->workvec_statespace, project_to_gate_complement);
+  }
+
+  // Terminal leakage term to the terminal state : state += \gamma*I_guard * state
+  for (int iinit=0; iinit<self->ninit_local; iinit++) {
+    int iinit_global = mpirank_init * ninit_local + iinit;
+    double Jbar_leakage = self->obj_weights[iinit_global] * self->gamma_penalty_leakage;
+    timestepper->evalLeakage_diff(self->workvec_statespace[iinit], self->workvec_statespace_aux[iinit], Jbar_leakage);
+    VecAXPY(self->workvec_statespace[iinit], 1.0, self->workvec_statespace_aux[iinit]);
   }
   
   // Solve adjoint backward ODE for each terminal condition in workvec_statespace[iinit]
@@ -2128,9 +2145,10 @@ void OptimProblem::apply_GN_Jacobian_Adjoint(Vec w, Vec vout, bool recover_from_
     int iinit_global = mpirank_init * ninit_local + iinit;
 
     // Seeds for penalty terms
-    double Jbar_energy = self->obj_weights[iinit_global] * self->gamma_penalty_energy;
-    double Jbar_leakage = self->obj_weights[iinit_global] * self->gamma_penalty_leakage;
     int diff_order = 2; // 2nd order derivatives for penalty term
+    double Jbar_energy = self->obj_weights[iinit_global] * self->gamma_penalty_energy;
+    // double Jbar_leakage = self->obj_weights[iinit_global] * self->gamma_penalty_leakage; 
+    double Jbar_leakage = 0.0; // disable here, since we added it as terminal term above. 
 
     self->timestepper->solveAdjointODE(iinit, self->workvec_statespace[iinit], Jbar_leakage, 0.0, 0.0, Jbar_energy, false, diff_order);
 
