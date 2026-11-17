@@ -34,6 +34,8 @@ typedef struct {
   std::vector<double> control_p;  ///< Real drive-control component \f$p(t)\f$
   std::vector<double> control_q;  ///< Imaginary drive-control component \f$q(t)\f$
   std::vector<double> control_flux;  ///< Flux control \f$f(t)\f$ for number operator term
+  std::vector<double> control_dpv;  ///< Directional derivative 
+  std::vector<double> control_dqv;  ///< Directional derivative 
   std::vector<Mat> Ac_vec; ///< Vector of real parts of control matrices per oscillator
   std::vector<Mat> Bc_vec; ///< Vector of imaginary parts of control matrices per oscillator
   std::vector<Mat> Bf_vec; ///< Vector of imaginary parts of flux control matrices per oscillator (number operator channel)
@@ -229,7 +231,7 @@ class MasterEq{
      * @param t Current time
      * @return int Error code
      */
-    int assemble_RHS(const double t);
+    int assemble_RHS(const double t, const Vec vdir = nullptr);
 
     /**
      * @brief Retrieves the right-hand-side system matrix.
@@ -294,6 +296,44 @@ class MasterEq{
     // void createReducedDensity(const Vec rho, Vec *reduced, const std::vector<int>& oscilIDs);
     // /* Derivative of reduced density computation */
     // void createReducedDensity_diff(Vec rhobar, const Vec reducedbar, const std::vector<int>& oscilIDs);
+
+
+
+    /**
+    * @brief: Matrix-free version to apply the linearized RHS (derivative of RHS wrt control
+    * parameters, contracted with a direction vector v) to a state.
+    *
+    * Computes xout = (d RHS / d params) * v, evaluated at state xhalf, in a matrix-free
+    * manner. Compare to the sparse-matrix version implemented directly in
+    * @ref MasterEq::apply_linearized_RHS.
+    *
+    * @param[in] dim Dimension of full vectorized system: N^2 if Lindblad, N if Schroedinger
+    * @param[in] t Current time
+    * @param[in] v Direction vector in control parameter space
+    * @param[in] xhalf State vector at which the linearized RHS is evaluated
+    * @param[out] xout Output vector to be set to (d RHS / d params) * v
+    * @param[in] nlevels Number of energy levels per subsystem
+    * @param[in] decoherence_type Type of Lindblad decoherence operators, or NONE
+    * @param[in] oscil_vec Vector of quantum oscillators
+    */
+    void apply_linearized_RHS_matfree(const PetscInt dim, const double t, const Vec v, const Vec xhalf, Vec xout, std::vector<size_t>& nlevels, DecoherenceType decoherence_type, Oscillator** oscil_vec);
+
+  /**
+    * @brief Matrix-free transpose version of the linearized RHS application.
+    *
+    * Applies the transpose of the linearized RHS Jacobian (with respect to control parameters) to a vector.
+    * This is the matrix-free analog of the sparse-matrix version using control_T inline functions.
+    *
+    * @param[in] dim Dimension of the full vectorized system (N^2 for Lindblad, N for Schrödinger)
+    * @param[in] t Current time
+    * @param[in] v Direction vector for linearization
+    * @param[in] xhalf State at which to evaluate the linearized transpose RHS
+    * @param[out] xout Result: (d RHS / d params)^T * v
+    * @param[in] nlevels Vector with number of levels per oscillator
+    * @param[in] decoherence_type Type of decoherence (Lindblad or Schrödinger)
+    * @param[in] oscil_vec Vector of quantum oscillators
+    */
+    void apply_linearized_RHS_transpose_matfree(const PetscInt dim, const double t, const Vec v, const Vec xhalf, Vec xout, std::vector<size_t>& nlevels, DecoherenceType decoherence_type, Oscillator** oscil_vec);
 };
 
 
@@ -336,42 +376,6 @@ void compute_dRHS_dParams_sparsemat(const double t,const Vec x,const Vec x_bar, 
  * @param[in] oscil_vec Vector of quantum oscillators 
  */
 void compute_dRHS_dParams_matfree(const PetscInt dim, const double t,const Vec x,const Vec x_bar, const double alpha, Vec grad, std::vector<size_t>& nlevels, DecoherenceType decoherence_type, Oscillator** oscil_vec);
-
-/**
- * @brief: Matrix-free version to apply the linearized RHS (derivative of RHS wrt control
- * parameters, contracted with a direction vector v) to a state.
- *
- * Computes xout = (d RHS / d params) * v, evaluated at state xhalf, in a matrix-free
- * manner. Compare to the sparse-matrix version implemented directly in
- * @ref MasterEq::apply_linearized_RHS.
- *
- * @param[in] dim Dimension of full vectorized system: N^2 if Lindblad, N if Schroedinger
- * @param[in] t Current time
- * @param[in] v Direction vector in control parameter space
- * @param[in] xhalf State vector at which the linearized RHS is evaluated
- * @param[out] xout Output vector to be set to (d RHS / d params) * v
- * @param[in] nlevels Number of energy levels per subsystem
- * @param[in] decoherence_type Type of Lindblad decoherence operators, or NONE
- * @param[in] oscil_vec Vector of quantum oscillators
- */
-void apply_linearized_RHS_matfree(const PetscInt dim, const double t, const Vec v, const Vec xhalf, Vec xout, std::vector<size_t>& nlevels, DecoherenceType decoherence_type, Oscillator** oscil_vec);
-
-/**
- * @brief Matrix-free transpose version of the linearized RHS application.
- *
- * Applies the transpose of the linearized RHS Jacobian (with respect to control parameters) to a vector.
- * This is the matrix-free analog of the sparse-matrix version using control_T inline functions.
- *
- * @param[in] dim Dimension of the full vectorized system (N^2 for Lindblad, N for Schrödinger)
- * @param[in] t Current time
- * @param[in] v Direction vector for linearization
- * @param[in] xhalf State at which to evaluate the linearized transpose RHS
- * @param[out] xout Result: (d RHS / d params)^T * v
- * @param[in] nlevels Vector with number of levels per oscillator
- * @param[in] decoherence_type Type of decoherence (Lindblad or Schrödinger)
- * @param[in] oscil_vec Vector of quantum oscillators
- */
-void apply_linearized_RHS_transpose_matfree(const PetscInt dim, const double t, const Vec v, const Vec xhalf, Vec xout, std::vector<size_t>& nlevels, DecoherenceType decoherence_type, Oscillator** oscil_vec);
 
 
 // Inline functions for the Matrix-free RHS application

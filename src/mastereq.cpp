@@ -168,6 +168,8 @@ MasterEq::MasterEq(const Config& config, Oscillator** oscil_vec_, bool quietmode
     RHSctx.control_p.push_back(0.0);
     RHSctx.control_q.push_back(0.0);
     RHSctx.control_flux.push_back(0.0);
+    RHSctx.control_dpv.push_back(0.0);
+    RHSctx.control_dqv.push_back(0.0);
   }
   RHSctx.assembled = PETSC_FALSE;
 
@@ -425,7 +427,7 @@ void MasterEq::initSparseMatSolver(){
   MatCreateVecs(Bd, &aux, NULL);
 }
 
-int MasterEq::assemble_RHS(const double t){
+int MasterEq::assemble_RHS(const double t, const Vec v){
   /* Prepare the matrix shell to perform the action of RHS on a vector */
 
   // Set the time
@@ -440,6 +442,28 @@ int MasterEq::assemble_RHS(const double t){
     RHSctx.control_q[iosc] = q; 
     RHSctx.control_flux[iosc] = f;
   } 
+
+  // If directional control derivative is requested, store it.
+  if (v != nullptr) {
+    const double* v_ptr;
+    VecGetArrayRead(v, &v_ptr);
+    int skip = 0;
+    for (int iosc = 0; iosc < noscillators; iosc++) {
+      // Extract v part for this oscillator
+      int nparams_osc = oscil_vec[iosc]->getNParams();
+      std::vector<double> vdir(nparams_osc);
+      for (int i = 0; i < nparams_osc; i++){
+        vdir[i] = v_ptr[i + skip];
+      }
+      double dpv, dqv;
+      oscil_vec[iosc]->evalControl_linearized(t, vdir, &dpv, &dqv);
+      RHSctx.control_dpv[iosc] = dpv;
+      RHSctx.control_dqv[iosc] = dqv;
+      // Skip to the next oscillator
+      skip += oscil_vec[iosc]->getNParams();
+    }
+    VecRestoreArrayRead(v, &v_ptr);
+  }
 
   // Evaluate and store time-dependent system coefficients (Jkl terms)
   for (int k=0; k<noscillators*(noscillators-1)/2; k++){
@@ -476,23 +500,12 @@ void MasterEq::apply_linearized_RHS(const double t, const Vec v, const Vec xhalf
     VecGetSubVector(xout, isu, &uout);
     VecGetSubVector(xout, isv, &vout);
 
-    // Direction v data
-    const double* v_ptr;
-    VecGetArrayRead(v, &v_ptr);
-
     // Iterate over oscillators
-    int skip = 0;
     for (size_t iosc = 0; iosc < noscillators; iosc++){
-      // Extract v part for this oscillator
-      int nparams_osc = oscil_vec[iosc]->getNParams();
-      std::vector<double> vdir(nparams_osc);
-      for (int i = 0; i < nparams_osc; i++){
-        vdir[i] = v_ptr[i + skip];
-      }
 
       // Get linearized p(t) and q(t)
-      double dpv, dqv;
-      oscil_vec[iosc]->evalControl_linearized(t, vdir, &dpv, &dqv);
+      double dpv = RHSctx.control_dpv[iosc];
+      double dqv = RHSctx.control_dqv[iosc];
 
       // Compute matrix products and add to xout.
       // u += q Ac u - p Bc v
@@ -506,16 +519,12 @@ void MasterEq::apply_linearized_RHS(const double t, const Vec v, const Vec xhalf
       VecAXPY(vout,  dqv, aux);
       MatMult(Bc_vec[iosc], uhalf, aux);
       VecAXPY(vout,  dpv, aux);
-
-      // Skip to the next oscillator
-      skip += oscil_vec[iosc]->getNParams();
     }
 
     VecRestoreSubVector(xhalf, isu, &uhalf);
     VecRestoreSubVector(xhalf, isv, &vhalf);
     VecRestoreSubVector(xout, isu, &uout);
     VecRestoreSubVector(xout, isv, &vout);
-    VecRestoreArrayRead(v, &v_ptr);
   }
   else {  // matrix-free application of the linearized RHS
     apply_linearized_RHS_matfree(dim, t, v, xhalf, xout, nlevels, decoherence_type, oscil_vec);
@@ -533,22 +542,13 @@ void MasterEq::apply_linearized_RHS_transpose(const double t,const Vec v,  const
     VecGetSubVector(xhalf, isv, &vhalf);
     VecGetSubVector(xout, isu, &uout);
     VecGetSubVector(xout, isv, &vout);
-    // Direction v data
-    const double* v_ptr;
-    VecGetArrayRead(v, &v_ptr);
 
     // Iterate over oscillators 
-    int skip = 0;
     for (int iosc= 0; iosc < noscillators; iosc++){
-      // Extract v part for this oscillator
-      std::vector<double> vdir(oscil_vec[iosc]->getNParams());
-      for (size_t i=0; i<vdir.size(); i++){
-        vdir[i] = v_ptr[i+skip];
-      }
-
       // get linearized p(t) and q(t) 
-      double dpv, dqv;
-      oscil_vec[iosc]->evalControl_linearized(t, vdir, &dpv, &dqv);
+      double dpv = RHSctx.control_dpv[iosc];
+      double dqv = RHSctx.control_dqv[iosc];
+
       // compute matrix products and add to xout. 
       // u += q Ac^T u + p Bc^T v
       MatMultTranspose(Ac_vec[iosc], uhalf, aux); VecAXPY(uout,  dqv, aux);
@@ -558,14 +558,13 @@ void MasterEq::apply_linearized_RHS_transpose(const double t,const Vec v,  const
       MatMultTranspose(Bc_vec[iosc], uhalf, aux); VecAXPY(vout, -dpv, aux);
 
       // Skip to the next oscillator
-      skip += oscil_vec[iosc]->getNParams();
+      // skip += oscil_vec[iosc]->getNParams();
     }
 
     VecRestoreSubVector(xhalf, isu, &uhalf);
     VecRestoreSubVector(xhalf, isv, &vhalf);
     VecRestoreSubVector(xout, isu, &uout);
     VecRestoreSubVector(xout, isv, &vout);
-    VecRestoreArrayRead(v, &v_ptr);
   }
   else {  // matrix-free application of the linearized RHS transpose
     apply_linearized_RHS_transpose_matfree(dim, t, v, xhalf, xout, nlevels, decoherence_type, oscil_vec);
@@ -1198,26 +1197,17 @@ void compute_dRHS_dParams_matfree(const PetscInt dim, const double t,const Vec x
 }
 
 /* Matrix-free version to apply the linearized RHS: xout = (d RHS / d params) * v, at state xhalf */
-void apply_linearized_RHS_matfree(const PetscInt dim, const double t, const Vec v, const Vec xhalf, Vec xout, std::vector<size_t>& nlevels, DecoherenceType decoherence_type, Oscillator** oscil_vec){
+void MasterEq::apply_linearized_RHS_matfree(const PetscInt dim, const double t, const Vec v, const Vec xhalf, Vec xout, std::vector<size_t>& nlevels, DecoherenceType decoherence_type, Oscillator** oscil_vec){
 
   int noscillators = nlevels.size();
 
   /* Evaluate linearized control amplitudes dpv, dqv for each oscillator, from direction v */
-  const double* v_ptr;
-  VecGetArrayRead(v, &v_ptr);
   std::vector<double> dpv(noscillators, 0.0);
   std::vector<double> dqv(noscillators, 0.0);
-  int skip = 0;
   for (int iosc = 0; iosc < noscillators; iosc++){
-    int nparams_osc = oscil_vec[iosc]->getNParams();
-    std::vector<double> vdir(nparams_osc);
-    for (int i = 0; i < nparams_osc; i++){
-      vdir[i] = v_ptr[i + skip];
-    }
-    oscil_vec[iosc]->evalControl_linearized(t, vdir, &dpv[iosc], &dqv[iosc]);
-    skip += nparams_osc;
+    dpv[iosc] = RHSctx.control_dpv[iosc];
+    dqv[iosc] = RHSctx.control_dqv[iosc];
   }
-  VecRestoreArrayRead(v, &v_ptr);
 
   const double* xptr;
   double* yptr;
@@ -1427,26 +1417,17 @@ void apply_linearized_RHS_matfree(const PetscInt dim, const double t, const Vec 
 }
 
 /* Matrix-free transpose version to apply the linearized RHS: xout = (d RHS / d params)^T * v, at state xhalf */
-void apply_linearized_RHS_transpose_matfree(const PetscInt dim, const double t, const Vec v, const Vec xhalf, Vec xout, std::vector<size_t>& nlevels, DecoherenceType decoherence_type, Oscillator** oscil_vec){
+void MasterEq::apply_linearized_RHS_transpose_matfree(const PetscInt dim, const double t, const Vec v, const Vec xhalf, Vec xout, std::vector<size_t>& nlevels, DecoherenceType decoherence_type, Oscillator** oscil_vec){
 
   int noscillators = nlevels.size();
 
   /* Evaluate linearized control amplitudes dpv, dqv for each oscillator, from direction v */
-  const double* v_ptr;
-  VecGetArrayRead(v, &v_ptr);
   std::vector<double> dpv(noscillators, 0.0);
   std::vector<double> dqv(noscillators, 0.0);
-  int skip = 0;
   for (int iosc = 0; iosc < noscillators; iosc++){
-    int nparams_osc = oscil_vec[iosc]->getNParams();
-    std::vector<double> vdir(nparams_osc);
-    for (int i = 0; i < nparams_osc; i++){
-      vdir[i] = v_ptr[i + skip];
-    }
-    oscil_vec[iosc]->evalControl_linearized(t, vdir, &dpv[iosc], &dqv[iosc]);
-    skip += nparams_osc;
+    dpv[iosc] = RHSctx.control_dpv[iosc];
+    dqv[iosc] = RHSctx.control_dqv[iosc];
   }
-  VecRestoreArrayRead(v, &v_ptr);
 
   const double* xptr;
   double* yptr;

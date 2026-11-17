@@ -282,7 +282,7 @@ Vec TimeStepper::getLinearizedFinalState(int iinit_local) {
 }
 
 
-void TimeStepper::solveAdjointODE(int iinit_local, Vec rho_t0_bar, double Jbar_leakage, double Jbar_weightedcost, double Jbar_dpdm, double Jbar_energy, bool storeTrajectories) {
+void TimeStepper::solveAdjointODE(int iinit_local, Vec rho_t0_bar, double Jbar_leakage, double Jbar_weightedcost, double Jbar_dpdm, double Jbar_energy, bool storeTrajectories, int diff_order) {
 
   // Allocate storage for adjoint trajectory if requested
   if (storeTrajectories && adj_trajectory_states.size() < ninit_local) {
@@ -339,7 +339,9 @@ void TimeStepper::solveAdjointODE(int iinit_local, Vec rho_t0_bar, double Jbar_l
     // printf("Backwards %d -> %d ... \n", n, n-1);
 
     /* Derivative of energy integral term */
-    if (eval_energy) evalEnergy_diff(tstop, Jbar_energy/ntime, redgrad);
+    if (eval_energy) {
+      evalEnergy_diff(tstop, Jbar_energy/ntime, redgrad, diff_order);
+    }
 
     /* Derivative of dpdm term */
     if (eval_dpdm) evalDpDm_diff(n, xadj, Jbar_dpdm/ntime);
@@ -608,7 +610,7 @@ double TimeStepper::evalEnergy(double time){
 }
 
 
-void TimeStepper::evalEnergy_diff(double time, double Jbar, Vec redgrad){
+void TimeStepper::evalEnergy_diff(double time, double Jbar, Vec redgrad, int diff_order){
 
   PetscInt col_shift = 0;
   double* grad_ptr;
@@ -616,11 +618,21 @@ void TimeStepper::evalEnergy_diff(double time, double Jbar, Vec redgrad){
 
   for (size_t iosc = 0; iosc < mastereq->getNOscillators(); iosc++){
 
-    /* Reevaluate the controls to set pbar, qbar */
-    double p,q;
-    mastereq->getOscillator(iosc)->evalDriveControl(time, &p, &q); 
-    double pbar = Jbar * 2.0 * p;
-    double qbar = Jbar * 2.0 * q;
+    double pbar = 0.0; 
+    double qbar = 0.0;
+    /* First order: pbar = 2*Jbar * p. */
+    if (diff_order == 1) { 
+      double p,q;
+      mastereq->getOscillator(iosc)->evalDriveControl(time, &p, &q); 
+      pbar = Jbar * 2.0 * p;
+      qbar = Jbar * 2.0 * q;
+
+    /* Second order: pbar = 2*Jbar * dpv */
+    } else if (diff_order == 2) {
+      pbar = Jbar * 2.0 * mastereq->getRHSctx()->control_dpv[iosc];
+      qbar = Jbar * 2.0 * mastereq->getRHSctx()->control_dqv[iosc];
+    }
+
     /* Derivative of evalDriveControls */
     double* grad_for_this_oscillator = grad_ptr + col_shift;
     mastereq->getOscillator(iosc)->evalDriveControl_diff(time, grad_for_this_oscillator, pbar, qbar);
@@ -856,7 +868,7 @@ void ImplMidpoint::evolveLinearizedFWD(const int iinit, const double tstart, con
   double thalf = (tstart + tstop) / 2.0;
 
   /* Compute A(t_n+h/2) */
-  mastereq->assemble_RHS(thalf);
+  mastereq->assemble_RHS(thalf, v);
   Mat A = mastereq->getRHS();
 
   /* Get the primal state at midpoint: xhalf = 0.5 * (x_n + x_{n+1}) */
@@ -1267,9 +1279,14 @@ Vec PetscTS::solveODE(int initid, int iinit_local, Vec rho_t0, bool writeTraject
   return x;
 }
 
-void PetscTS::solveAdjointODE(int iinit_local, Vec rho_t0_bar, double Jbar_leakage, double Jbar_weightedcost, double Jbar_dpdm, double Jbar_energy, bool storeTrajectories) {
+void PetscTS::solveAdjointODE(int iinit_local, Vec rho_t0_bar, double Jbar_leakage, double Jbar_weightedcost, double Jbar_dpdm, double Jbar_energy, bool storeTrajectories, int diff_order) {
   TS ts_run = ts_pool[iinit_local];
   (void)Jbar_dpdm;
+
+  if (diff_order == 2) {
+    printf("ERROR: PetscTS: Penalty for second order derivatives not implemented.\n");
+    exit(1);
+  }
 
   // Scaling.
   adj_scale_leakage = Jbar_leakage / total_time;
@@ -1369,7 +1386,7 @@ PetscErrorCode PetscTS::dIntegralCostdPUpdate(TS, PetscReal t, Vec xstate, Mat, 
   VecDuplicate(self->redgrad_ts, &prow);
   VecZeroEntries(prow);
   if (self->eval_energy) {
-    self->evalEnergy_diff(self->dRHSdp_time, self->adj_scale_energy, prow);
+    self->evalEnergy_diff(self->dRHSdp_time, self->adj_scale_energy, prow, 1);
   }
 
   PetscInt ilow, iupp;

@@ -2122,10 +2122,19 @@ void OptimProblem::apply_GN_Jacobian_Adjoint(Vec w, Vec vout, bool recover_from_
   if (project_to_gate_complement > 0) {
     self->projectToGateComplement(self->workvec_statespace, project_to_gate_complement);
   }
-
+  
   // Solve adjoint backward ODE for each terminal condition in workvec_statespace[iinit]
   for (int iinit = 0; iinit < self->ninit_local; iinit++) {
-    self->timestepper->solveAdjointODE(iinit, self->workvec_statespace[iinit], 0.0, 0.0, 0.0, 0.0, false);
+    int iinit_global = mpirank_init * ninit_local + iinit;
+
+    // Seeds for penalty terms
+    double Jbar_energy = self->obj_weights[iinit_global] * self->gamma_penalty_energy;
+    double Jbar_leakage = self->obj_weights[iinit_global] * self->gamma_penalty_leakage;
+    int diff_order = 2; // 2nd order derivatives for penalty term
+
+    self->timestepper->solveAdjointODE(iinit, self->workvec_statespace[iinit], Jbar_leakage, 0.0, 0.0, Jbar_energy, false, diff_order);
+
+    // Add timestepper's gradient to vout
     VecAXPY(vout, 1.0, self->timestepper->getReducedGradient());
   }
 

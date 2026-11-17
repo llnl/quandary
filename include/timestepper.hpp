@@ -137,8 +137,10 @@ class TimeStepper{
      * @param Jbar_weightedcost Adjoint of weighted cost integral term
      * @param Jbar_dpdm Adjoint of second-order derivative variation
      * @param Jbar_energy Adjoint of energy integral term
+     * @param storeTrajectories Flag to store full adjoint trajectories in memory (ignored for PetscTS)
+     * @param diff_order Switch between 1st or 2nd order penalty derivative derivatives (default 1)
      */
-    virtual void solveAdjointODE(int iinit_local, Vec rho_t0_bar, double Jbar_leakage, double Jbar_weightedcost, double Jbar_dpdm, double Jbar_energy, bool storeTrajectories);
+    virtual void solveAdjointODE(int iinit_local, Vec rho_t0_bar, double Jbar_leakage, double Jbar_weightedcost, double Jbar_dpdm, double Jbar_energy, bool storeTrajectories, int diff_order = 1 );
 
     /**
      * @brief Solves the linearized ODE forward in time.
@@ -246,7 +248,7 @@ class TimeStepper{
      * @param Jbar Adjoint of energy 
      * @param redgrad Reduced gradient vector to update
      */
-    void evalEnergy_diff(double time, double Jbar, Vec redgrad);
+    void evalEnergy_diff(double time, double Jbar, Vec redgrad, int diff_order);
 
     /**
      * @brief Evolves state forward by one time-step from tstart to tstop.
@@ -558,7 +560,7 @@ class PetscTS : public TimeStepper {
      * @param Jbar_energy Adjoint seed of energy integral term
      * @param storeTrajectories Flag to store full adjoint trajectories in memory
      */
-    void solveAdjointODE(int iinit_local, Vec rho_t0_bar, double Jbar_leakage, double Jbar_weightedcost, double Jbar_dpdm, double Jbar_energy, bool storeTrajectories) override;
+    void solveAdjointODE(int iinit_local, Vec rho_t0_bar, double Jbar_leakage, double Jbar_weightedcost, double Jbar_dpdm, double Jbar_energy, bool storeTrajectories, int diff_order = 1) override;
 
     /** 
      * @brief PETSc callback to update the RHS matrix for the forward system at time t.
