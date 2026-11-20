@@ -928,7 +928,7 @@ void ImplMidpoint::evolveLinearizedBWD(const int iinit, const double tstop, cons
   VecCopy(adj_trajectory_states[iinit][n], xadjhalf);
   VecAXPY(xadjhalf, 1.0, adj_trajectory_states[iinit][n+1]);
   VecScale(xadjhalf, 0.5); // xadjhalf = 1/2*(lambda_n + lambda_{n+1})
-  mastereq->apply_linearized_RHS_transpose((tstart+tstop)/2.0, v, xadjhalf, rhs); // rhs = sum dRHS^T/dalpha_i v_i * xadjhalf
+  mastereq->apply_linearized_RHS_transpose(thalf, v, xadjhalf, rhs); // rhs = sum dRHS^T/dalpha_i v_i * xadjhalf
   MatMultTransposeAdd(mastereq->getRHS(), x, rhs, rhs); // rhs = rhs + RHS^T*x
 
   double dt = tstop - tstart;
@@ -972,9 +972,9 @@ void ImplMidpoint::evolveLinearizedBWD(const int iinit, const double tstop, cons
 
   // Compute the Hessian-vector product x^T dRHS^T p 
   // printf("Add to hessian at time t_n+1/2=%1.5e, n=%d\n", (tstart + tstop) / 2.0, n);
-  mastereq->compute_dRHS_dParams((tstart + tstop) / 2.0, xhalf, stage_adj,  1.0*dt, hessvec);
+  mastereq->compute_dRHS_dParams(thalf, xhalf, stage_adj,  1.0*dt, hessvec);
   // Compute the Hessian-vector product + w^T dRHS^T lambda 
-  mastereq->compute_dRHS_dParams((tstart + tstop) / 2.0, stage, xadjhalf,  1.0*dt, hessvec);
+  mastereq->compute_dRHS_dParams(thalf, stage, xadjhalf,  1.0*dt, hessvec);
 
 }
 
