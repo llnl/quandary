@@ -921,7 +921,7 @@ void ImplMidpoint::evolveLinearizedBWD(const int iinit, const double tstop, cons
 
   // Prepare the RHS at this time-step
   double thalf = (tstart + tstop) / 2.0;
-  mastereq->assemble_RHS(thalf);
+  mastereq->assemble_RHS(thalf, v);
 
   // Compute rhs = A x + sum_i dRHS(t_n+1/2)^T/dparam_i * vi * adjoint_state(t_n+1/2)
   int n = std::round(tstart / dt);
