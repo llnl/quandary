@@ -256,14 +256,6 @@ class OptimProblem {
   void evalLinearizedForward(const Vec x, const Vec v);
 
   /**
-   * @brief Evaluate the linearized adjoint operator
-   *
-   * @param[in] v Direction vector
-   * @param[out] Hv Resulting vector after solving the linearized adjoint ODE
-   */
-  void evalLinearizedAdjoint(const Vec v, Vec Hv);
-
-  /**
    * @brief Solves the Gauss-Newton least-squares problem min_v ||W^1/2 L v + W^-1/2 \nabla_UJ||_F^2
    *
    * First fills the VecNest RHS with the appropriate values based on the current point of evaluation xinit, then solves the least-squares problem to obtain v_LeastSquares.

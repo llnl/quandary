@@ -2244,6 +2244,12 @@ PetscErrorCode OptimProblem::Hessian_MatMult(Mat A, const Vec v, Vec Av){
 
 void OptimProblem::evalHessVec(const Vec x, const Vec v, Vec Hv){
 
+  // REQUIRES current:
+  // * timestepper->trajectory_states
+  // * timestepper->lin_trajectory_states
+  // * timestepper->adj_trajectory_states
+
+
   if (mpirank_world == 0 && !quietmode) std::cout<< "EVAL HESS VEC... " << std::endl;
 
   /* Reset output */
@@ -2262,37 +2268,19 @@ void OptimProblem::evalHessVec(const Vec x, const Vec v, Vec Hv){
   // -> fills timestepper's lin_trajectory_states
   evalLinearizedForward(x, v);
 
-  // Solve linearized adjoint ODE -> Fills Hv
-  evalLinearizedAdjoint(v, Hv);
-
-  /* Hessian of Tikhonov regularization */
-  if (mpirank_init == 0) { // ADD ON ONE PROC ONLY!
-    VecAXPY(Hv, gamma_tikhonov, v);   
-  }
-
-}
-
-
-void OptimProblem::evalLinearizedAdjoint(const Vec v, Vec Hv){
-
-  // REQUIRES current:
-  // * timestepper->trajectory_states
-  // * timestepper->lin_trajectory_states
-  // * timestepper->adj_trajectory_states
-
   // Set terminal condition for linearized adjoint: p(T) = W * Lv
   for (int iinit=0; iinit<ninit_local; iinit++) {
     VecCopy(timestepper->getLinearizedFinalState(iinit), workvec_statespace[iinit]);
   }
   projectToGateComplement(workvec_statespace, 2.0/ninit);
 
-  /* Solve linearized adjoint ODE */
+
+  // Solve linearized adjoint ODE -> Fills Hv
   for (int iinit = 0; iinit < ninit_local; iinit++) {
     int iinit_global = mpirank_init * ninit_local + iinit;
 
     timestepper->solveLinearizedAdjointODE(iinit, workvec_statespace[iinit], v, Hv);
   }
-
   /* Sum up from all initial condition processors */
   PetscScalar* hess_data; 
   VecGetArray(Hv, &hess_data);
@@ -2301,5 +2289,10 @@ void OptimProblem::evalLinearizedAdjoint(const Vec v, Vec Hv){
   }
   MPI_Allreduce(mygrad, hess_data, ndesign, MPI_DOUBLE, MPI_SUM, comm_init);
   VecRestoreArray(Hv, &hess_data);
+
+  /* Add Hessian of Tikhonov regularization */
+  if (mpirank_init == 0) { // ADD ON ONE PROC ONLY!
+    VecAXPY(Hv, gamma_tikhonov, v);   
+  }
 
 }
