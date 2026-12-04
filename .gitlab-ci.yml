@@ -36,6 +36,8 @@ workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    # Manual "Run pipeline" on any branch, for testing without a GitHub PR.
+    - if: '$CI_PIPELINE_SOURCE == "web"'
     - when: never
 
 ###############################################################################
