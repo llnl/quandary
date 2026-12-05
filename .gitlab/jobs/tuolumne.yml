@@ -18,9 +18,11 @@ variables:
 # Overridden shared jobs
 ########################
 
+# Overrides replace the shared job wholesale, so RADIUSS_SPACK_STACK must be repeated.
 # The stack supplies compilers, MPI and amdgpu_target; project deps stay in SPEC.
 rocmcc_6_4_3_hip:
   variables:
+    RADIUSS_SPACK_STACK: "rocm-6.4.3-gcc-13.3.1-cray-mpich-9.0.1"
     SPEC: "${PROJECT_TUOLUMNE_VARIANTS} +rocm ^netlib-lapack ^petsc@3.24.4+kokkos+rocm ^kokkos@4.6.02+apu+rocm cxxstd=17 ${PROJECT_TUOLUMNE_DEPS}"
     PETSC_TEST_OPTIONS: "-vec_type kokkos -mat_type aijkokkos"
     # --env pins HSA_XNACK (ROCm unified memory) and MPICH_GPU_SUPPORT_ENABLED (Cray MPICH GPU-aware MPI) onto every task.
