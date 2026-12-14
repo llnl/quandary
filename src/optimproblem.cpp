@@ -2137,7 +2137,9 @@ void OptimProblem::apply_GN_Jacobian_Adjoint(Vec w, Vec vout, bool recover_from_
     int iinit_global = mpirank_init * ninit_local + iinit;
     double Jbar_leakage = self->obj_weights[iinit_global] * self->gamma_penalty_leakage;
     timestepper->evalLeakage_diff(self->workvec_statespace[iinit], self->workvec_statespace_aux[iinit], Jbar_leakage);
-    VecAXPY(self->workvec_statespace[iinit], 1.0, self->workvec_statespace_aux[iinit]);
+    if (Jbar_leakage > 0.0) {
+      VecAXPY(self->workvec_statespace[iinit], 1.0, self->workvec_statespace_aux[iinit]);
+    }
   }
   
   // Solve adjoint backward ODE for each terminal condition in workvec_statespace[iinit]
