@@ -134,8 +134,7 @@ performance-test:
   trigger:
     include:
       - local: '.gitlab/custom-jobs.yml'
-      # Temporary test of PR benchmark dispatch using the shared CI branch.
-      - component: $CI_SERVER_FQDN/radiuss/radiuss-shared-ci/performance-pipeline@tdrwenski/add-dispatch-ref
+      - component: $CI_SERVER_FQDN/radiuss/radiuss-shared-ci/performance-pipeline@2026.12.0
         inputs:
           job_cmd: $JOB_CMD
           perf_processing_cmd: "${CI_PROJECT_DIR}/tests/performance/convert_benchmark_format.py"
