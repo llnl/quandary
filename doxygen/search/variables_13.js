@@ -16,7 +16,7 @@ var searchData=
   ['tol_5fgrad_5fabs_13',['tol_grad_abs',['../classOptimProblem.html#a45773be706494f4b1d56cd1f40b5bee6',1,'OptimProblem']]],
   ['tol_5fgrad_5frel_14',['tol_grad_rel',['../classOptimProblem.html#a350ae1ad7811bd2f734a049064926fed',1,'OptimProblem']]],
   ['tol_5finfidelity_15',['tol_infidelity',['../classOptimProblem.html#a8f60c518d08cc2e8da7c16c7d2a5882b',1,'OptimProblem']]],
-  ['total_5ftime_16',['total_time',['../classTimeStepper.html#a4094b333f65e347f95c78aea0effe544',1,'TimeStepper::total_time'],['../classOscillator.html#a4c7f5e9c55db0fb1efaea80c7e7bce4b',1,'Oscillator::total_time']]],
+  ['total_5ftime_16',['total_time',['../classOscillator.html#a4c7f5e9c55db0fb1efaea80c7e7bce4b',1,'Oscillator::total_time'],['../classTimeStepper.html#a4094b333f65e347f95c78aea0effe544',1,'TimeStepper::total_time']]],
   ['trajectory_5fstates_17',['trajectory_states',['../classTimeStepper.html#a7076abc204a5c4574ce835d6530be56a',1,'TimeStepper']]],
   ['ts_18',['ts',['../classPetscTS.html#a26ab30de7172580fb7227ae544d7d843',1,'PetscTS']]],
   ['ts_5fpool_19',['ts_pool',['../classPetscTS.html#a6748751b45584ab5305e5b669263b980',1,'PetscTS']]],

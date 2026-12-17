@@ -1,33 +1,33 @@
 <map id="/home/runner/work/quandary/quandary/include/hamiltonianfilereader.hpp" name="/home/runner/work/quandary/quandary/include/hamiltonianfilereader.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="585,5,894,45"/>
-<area shape="rect" id="Node000002" href="$mastereq_8hpp.html" title=" " alt="" coords="483,93,715,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="698,55,631,96,629,91,696,50"/>
-<area shape="rect" id="Node000013" href="$hamiltonianfilereader_8cpp.html" title=" " alt="" coords="739,93,1019,133"/>
-<area shape="poly" id="edge18_Node000001_Node000013" title=" " alt="" coords="783,50,850,91,847,96,780,55"/>
-<area shape="rect" id="Node000003" href="$optimtarget_8hpp.html" title=" " alt="" coords="107,181,353,221"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="506,139,311,184,310,179,504,134"/>
-<area shape="rect" id="Node000005" href="$main_8cpp.html" title=" " alt="" coords="469,445,679,485"/>
-<area shape="poly" id="edge16_Node000002_Node000005" title=" " alt="" coords="684,135,758,163,794,181,826,201,852,225,868,251,872,280,862,311,843,337,820,361,767,400,709,428,654,448,652,443,707,423,764,395,816,357,839,334,857,308,867,279,863,253,848,228,823,206,791,186,756,168,682,140"/>
-<area shape="rect" id="Node000007" href="$timestepper_8hpp.html" title=" " alt="" coords="314,269,562,309"/>
-<area shape="poly" id="edge15_Node000002_Node000007" title=" " alt="" coords="539,142,509,160,483,183,468,204,457,227,444,270,439,268,452,225,463,201,479,180,506,156,536,137"/>
-<area shape="rect" id="Node000010" href="$output_8hpp.html" title=" " alt="" coords="493,181,705,221"/>
-<area shape="poly" id="edge11_Node000002_Node000010" title=" " alt="" coords="602,147,602,181,597,181,597,147"/>
-<area shape="rect" id="Node000012" href="$mastereq_8cpp.html" title=" " alt="" coords="922,181,1133,221"/>
-<area shape="poly" id="edge17_Node000002_Node000012" title=" " alt="" coords="707,133,934,179,933,184,706,139"/>
-<area shape="rect" id="Node000004" href="$optimproblem_8hpp.html" title=" " alt="" coords="5,357,268,397"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="115,229,85,247,62,271,57,282,56,293,66,315,85,337,108,355,105,359,81,341,61,318,51,294,51,281,57,268,82,242,112,224"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="289,224,393,267,391,272,287,229"/>
-<area shape="rect" id="Node000009" href="$optimtarget_8cpp.html" title=" " alt="" coords="71,269,290,309"/>
-<area shape="poly" id="edge10_Node000003_Node000009" title=" " alt="" coords="215,235,194,270,189,268,210,232"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="247,397,479,443,478,448,246,403"/>
-<area shape="rect" id="Node000006" href="$optimproblem_8cpp.html" title=" " alt="" coords="20,445,253,485"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="139,411,139,445,134,445,134,411"/>
-<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="359,316,203,360,202,355,358,311"/>
-<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="481,315,504,334,525,356,553,402,571,444,566,446,549,404,521,359,501,338,478,319"/>
-<area shape="rect" id="Node000008" href="$timestepper_8cpp.html" title=" " alt="" coords="293,357,511,397"/>
-<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="427,323,412,358,408,356,422,321"/>
-<area shape="poly" id="edge13_Node000010_Node000005" title=" " alt="" coords="599,235,578,445,573,445,594,235"/>
-<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="553,230,475,272,472,267,551,225"/>
-<area shape="rect" id="Node000011" href="$output_8cpp.html" title=" " alt="" coords="637,269,847,309"/>
-<area shape="poly" id="edge14_Node000010_Node000011" title=" " alt="" coords="644,226,712,267,709,272,641,231"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="583,5,892,50"/>
+<area shape="rect" id="Node000002" href="$mastereq_8hpp.html" title=" " alt="" coords="482,98,713,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="689,60,632,100,629,95,694,57"/>
+<area shape="rect" id="Node000013" href="$hamiltonianfilereader_8cpp.html" title=" " alt="" coords="738,98,1017,143"/>
+<area shape="poly" id="edge18_Node000001_Node000013" title=" " alt="" coords="784,56,847,98,841,98,783,61"/>
+<area shape="rect" id="Node000003" href="$optimtarget_8hpp.html" title=" " alt="" coords="105,191,351,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="492,148,317,193,315,188,496,145"/>
+<area shape="rect" id="Node000005" href="$main_8cpp.html" title=" " alt="" coords="467,469,677,513"/>
+<area shape="poly" id="edge16_Node000002_Node000005" title=" " alt="" coords="685,146,759,176,795,195,826,217,851,241,867,268,870,298,860,329,841,356,819,380,766,420,709,450,655,471,653,466,707,445,763,415,815,376,837,353,855,327,865,297,862,270,847,245,823,221,792,200,757,181,685,151"/>
+<area shape="rect" id="Node000007" href="$timestepper_8hpp.html" title=" " alt="" coords="312,283,560,328"/>
+<area shape="poly" id="edge15_Node000002_Node000007" title=" " alt="" coords="529,152,506,170,482,192,467,214,456,239,442,284,438,281,451,237,462,212,478,189,502,166,533,149"/>
+<area shape="rect" id="Node000010" href="$output_8hpp.html" title=" " alt="" coords="492,191,703,235"/>
+<area shape="poly" id="edge11_Node000002_Node000010" title=" " alt="" coords="599,156,600,192,595,189,596,161"/>
+<area shape="rect" id="Node000012" href="$mastereq_8cpp.html" title=" " alt="" coords="921,191,1130,235"/>
+<area shape="poly" id="edge17_Node000002_Node000012" title=" " alt="" coords="715,144,925,189,920,191,715,149"/>
+<area shape="rect" id="Node000004" href="$optimproblem_8hpp.html" title=" " alt="" coords="5,376,267,421"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="106,244,82,262,61,285,54,305,61,327,79,353,103,375,98,376,75,356,56,329,49,305,56,282,79,258,109,240"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="292,239,389,282,384,284,292,245"/>
+<area shape="rect" id="Node000009" href="$optimtarget_8cpp.html" title=" " alt="" coords="71,283,289,328"/>
+<area shape="poly" id="edge10_Node000003_Node000009" title=" " alt="" coords="211,247,194,285,189,282,208,251"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="255,422,470,467,465,469,255,427"/>
+<area shape="rect" id="Node000006" href="$optimproblem_8cpp.html" title=" " alt="" coords="20,469,252,513"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="138,434,138,470,134,467,134,438"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="348,334,209,378,207,373,352,331"/>
+<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="482,335,523,374,551,423,568,470,563,467,547,425,519,378,481,340"/>
+<area shape="rect" id="Node000008" href="$timestepper_8cpp.html" title=" " alt="" coords="291,376,509,421"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="424,341,410,378,407,374,420,344"/>
+<area shape="poly" id="edge13_Node000010_Node000005" title=" " alt="" coords="596,250,576,469,572,467,592,253"/>
+<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="548,242,476,285,473,281,543,244"/>
+<area shape="rect" id="Node000011" href="$output_8cpp.html" title=" " alt="" coords="635,283,845,328"/>
+<area shape="poly" id="edge14_Node000010_Node000011" title=" " alt="" coords="645,241,709,283,703,283,644,247"/>
 </map>

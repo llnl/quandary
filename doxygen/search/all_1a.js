@@ -16,7 +16,7 @@ var searchData=
   ['_7emastereq_13',['~MasterEq',['../classMasterEq.html#af9b8723f0500416cd3d2fcdd14fd9483',1,'MasterEq']]],
   ['_7eoptimproblem_14',['~OptimProblem',['../classOptimProblem.html#a1faf876ea1193b35fd753e6671f4c024',1,'OptimProblem']]],
   ['_7eoptimtarget_15',['~OptimTarget',['../classOptimTarget.html#acabdfafb394a6fba453729cad1d04435',1,'OptimTarget']]],
-  ['_7eoscillator_16',['~Oscillator',['../classOscillator.html#a2ad7e67cb42d0a44d430675ffc084c5b',1,'Oscillator']]],
+  ['_7eoscillator_16',['~Oscillator',['../classOscillator.html#a1edc46cbb7fb9e5709111b8a7bf1adb4',1,'Oscillator']]],
   ['_7eoutput_17',['~Output',['../classOutput.html#a61d0840daf98bea49e4dc471f235eeab',1,'Output']]],
   ['_7epetscts_18',['~PetscTS',['../classPetscTS.html#a664c41b56b2186e1da015b071400163a',1,'PetscTS']]],
   ['_7eqft_19',['~QFT',['../classQFT.html#aaed490bef8453cbed98a1bd04993facf',1,'QFT']]],

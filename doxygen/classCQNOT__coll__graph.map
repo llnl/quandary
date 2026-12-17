@@ -1,5 +1,5 @@
 <map id="CQNOT" name="CQNOT">
-<area shape="rect" id="Node000001" title="Multi&#45;qubit CQNOT gate implementation." alt="" coords="5,79,75,104"/>
-<area shape="rect" id="Node000002" href="$classGate.html" title="Base class for quantum gate operations." alt="" coords="13,5,67,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="43,44,43,79,37,79,37,44"/>
+<area shape="rect" id="Node000001" title="Multi&#45;qubit CQNOT gate implementation." alt="" coords="5,81,74,109"/>
+<area shape="rect" id="Node000002" href="$classGate.html" title="Base class for quantum gate operations." alt="" coords="13,5,66,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="41,47,42,81,37,80,38,51"/>
 </map>

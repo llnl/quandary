@@ -12,5 +12,5 @@ var searchData=
   ['writeoptimfile_9',['writeOptimFile',['../classOutput.html#ae7ee27309c475a7ba3b5be8f61c369ac',1,'Output']]],
   ['writepopulation_10',['writePopulation',['../classOutput.html#a47e70f06f941f2923e4a79740a3da3af',1,'Output']]],
   ['writepopulation_5fcomp_11',['writePopulation_comp',['../classOutput.html#a2c56b0f56e78ffa6f9f39ca1f410f520',1,'Output']]],
-  ['writetrajectorydatafiles_12',['writetrajectorydatafiles',['../classTimeStepper.html#a244bd51adcaa255411718fb1ecee9cf3',1,'TimeStepper::writeTrajectoryDataFiles'],['../classOutput.html#a2fdf651edf7abe90a88cf641ba9703c2',1,'Output::writeTrajectoryDataFiles()']]]
+  ['writetrajectorydatafiles_12',['writeTrajectoryDataFiles',['../classTimeStepper.html#a244bd51adcaa255411718fb1ecee9cf3',1,'TimeStepper::writeTrajectoryDataFiles'],['../classOutput.html#a2fdf651edf7abe90a88cf641ba9703c2',1,'Output::writeTrajectoryDataFiles()']]]
 ];

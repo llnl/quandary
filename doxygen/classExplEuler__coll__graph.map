@@ -1,23 +1,21 @@
 <map id="ExplEuler" name="ExplEuler">
-<area shape="rect" id="Node000001" title="Explicit Euler time integration scheme." alt="" coords="180,403,263,428"/>
-<area shape="rect" id="Node000002" href="$classTimeStepper.html" title="Base class for time integration schemes to evolve the quantum dynamics." alt="" coords="169,328,274,353"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,368,224,402,219,402,219,368"/>
-<area shape="rect" id="Node000003" href="$classOptimTarget.html" title="Optimization target specification for quantum control." alt="" coords="50,240,153,265"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="112,277,129,302,149,316,171,326,169,330,146,320,125,306,107,280"/>
-<area shape="rect" id="Node000004" href="$classGate.html" title="Base class for quantum gate operations." alt="" coords="5,152,59,177"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="49,187,70,214,92,238,88,242,66,218,45,190"/>
-<area shape="rect" id="Node000005" href="$structInitialConditionSettings.html" title="Settings for initial conditions. Required, no defaults." alt="" coords="83,152,258,177"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="161,191,143,218,118,242,115,238,139,214,157,188"/>
-<area shape="rect" id="Node000006" href="$classOutput.html" title="Output management for quantum control simulations and optimization." alt="" coords="188,240,255,265"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="224,279,224,327,219,327,219,279"/>
-<area shape="rect" id="Node000007" href="$classMasterEq.html" title="Implementation of the real&#45;valued right&#45;hand&#45;side (RHS) system matrix of the quantum dynamical equati..." alt="" coords="376,240,459,265"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="369,272,318,292,242,330,240,326,316,287,368,267"/>
-<area shape="rect" id="Node000010" href="$structMatShellCtx.html" title="Matrix shell context containing data needed for applying the right&#45;hand&#45;side (RHS) system matrix to a..." alt="" coords="443,328,544,353"/>
-<area shape="poly" id="edge10_Node000010_Node000007" title=" " alt="" coords="398,277,392,291,394,303,416,321,444,332,442,337,413,326,390,305,387,290,393,275"/>
-<area shape="rect" id="Node000008" href="$classOscillator.html" title="Quantum oscillator (multi&#45;level qubit) with control capabilities." alt="" coords="470,152,554,177"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="491,189,432,241,429,237,487,185"/>
-<area shape="poly" id="edge11_Node000010_Node000008" title=" " alt="" coords="536,187,544,200,552,215,558,231,555,258,534,305,524,319,512,330,509,326,520,315,530,303,549,256,553,232,547,218,539,203,532,189"/>
-<area shape="rect" id="Node000009" href="$classControlBasis.html" title="Control parameterization interface and empty fallback implementation." alt="" coords="460,5,564,31"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="515,45,515,152,509,152,509,45"/>
-<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="480,317,462,291,434,268,438,264,466,288,484,314"/>
+<area shape="rect" id="Node000001" title="Explicit Euler time integration scheme." alt="" coords="181,284,263,311"/>
+<area shape="rect" id="Node000002" href="$classTimeStepper.html" title="Base class for time integration schemes to evolve the quantum dynamics." alt="" coords="170,207,274,234"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,248,224,285,220,282,220,252"/>
+<area shape="rect" id="Node000003" href="$classOptimTarget.html" title="Optimization target specification for quantum control." alt="" coords="49,106,150,134"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="106,146,115,165,127,181,147,196,172,208,167,209,145,200,123,185,111,168,105,152"/>
+<area shape="rect" id="Node000004" href="$classGate.html" title="Base class for quantum gate operations." alt="" coords="5,5,58,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="43,45,66,80,87,105,82,106,61,84,43,50"/>
+<area shape="rect" id="Node000005" href="$structInitialConditionSettings.html" title="Settings for initial conditions. Required, no defaults." alt="" coords="82,5,256,33"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="160,45,142,84,119,107,114,104,137,80,157,50"/>
+<area shape="rect" id="Node000006" href="$classOutput.html" title="Output management for quantum control simulations and optimization." alt="" coords="190,106,255,134"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="224,147,225,207,220,205,220,151"/>
+<area shape="rect" id="Node000007" href="$classMasterEq.html" title="Implementation of the real&#45;valued right&#45;hand&#45;side (RHS) system matrix of the quantum dynamical equati..." alt="" coords="385,106,467,134"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="368,139,323,160,279,184,242,208,239,204,276,180,320,155,373,137"/>
+<area shape="rect" id="Node000009" href="$structMatShellCtx.html" title="Matrix shell context containing data needed for applying the right&#45;hand&#45;side (RHS) system matrix to a..." alt="" coords="456,207,556,234"/>
+<area shape="poly" id="edge9_Node000009_Node000007" title=" " alt="" coords="407,145,400,165,404,181,427,201,458,214,453,214,424,205,399,184,395,165,403,149"/>
+<area shape="rect" id="Node000008" href="$classOscillator.html" title="Quantum oscillator (multi&#45;level qubit) with control capabilities." alt="" coords="484,5,568,33"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="505,42,441,107,438,103,500,45"/>
+<area shape="poly" id="edge10_Node000009_Node000008" title=" " alt="" coords="554,42,563,56,571,80,575,108,570,143,554,184,543,198,530,209,528,204,540,194,549,181,565,142,569,108,566,81,558,58,553,47"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="494,191,475,159,449,137,450,132,479,156,499,193"/>
 </map>

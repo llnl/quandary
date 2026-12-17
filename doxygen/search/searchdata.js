@@ -8,7 +8,8 @@ var indexSectionsWithContent =
   5: "abcdefghijklmnopqrstuvwx",
   6: "cdgilort",
   7: "bcdefghijnopqrstxyz",
-  8: "ehmstu"
+  8: "ehmstu",
+  9: "abemrstuv"
 };
 
 var indexSectionNames =
@@ -21,7 +22,8 @@ var indexSectionNames =
   5: "variables",
   6: "enums",
   7: "enumvalues",
-  8: "defines"
+  8: "defines",
+  9: "pages"
 };
 
 var indexSectionLabels =
@@ -34,6 +36,7 @@ var indexSectionLabels =
   5: "Variables",
   6: "Enumerations",
   7: "Enumerator",
-  8: "Macros"
+  8: "Macros",
+  9: "Pages"
 };
 

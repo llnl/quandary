@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['enforceboundary_0',['enforceboundary',['../classBSpline2nd.html#a7cf24fc71a96c0e518f4fe88983e926e',1,'BSpline2nd::enforceBoundary()'],['../classBSpline0.html#a81dc7f52240058a5af7d8545f4dd6d1a',1,'BSpline0::enforceBoundary()'],['../classControlBasis.html#a42e81de3f9c1d54712ae0495fd52e9ac',1,'ControlBasis::enforceBoundary()']]],
+  ['enforceboundary_0',['enforceBoundary',['../classControlBasis.html#a42e81de3f9c1d54712ae0495fd52e9ac',1,'ControlBasis::enforceBoundary()'],['../classBSpline2nd.html#a7cf24fc71a96c0e518f4fe88983e926e',1,'BSpline2nd::enforceBoundary()'],['../classBSpline0.html#a81dc7f52240058a5af7d8545f4dd6d1a',1,'BSpline0::enforceBoundary()']]],
   ['enumtostring_1',['enumToString',['../util_8hpp.html#a4f6c84d5a3134047f967620f383f43fb',1,'util.hpp']]],
   ['error_2',['error',['../classMPILogger.html#ad0fd34f50d80dc60c058ea65e61e5238',1,'MPILogger']]],
   ['evalcontrol_3',['evalControl',['../classOscillator.html#ab81db255fe1f1a6c562f4432a079fc23',1,'Oscillator']]],
@@ -19,13 +19,13 @@ var searchData=
   ['evalj_5fdiff_16',['evalJ_diff',['../classOptimTarget.html#aeda8d95a617cfd015593eef8552c3841',1,'OptimTarget']]],
   ['evalleakage_17',['evalLeakage',['../classTimeStepper.html#a35fc3f22411d4e8068206ddd8300b431',1,'TimeStepper']]],
   ['evalleakage_5fdiff_18',['evalLeakage_diff',['../classTimeStepper.html#ac2da7c61e6f458475e791cabab404eb4',1,'TimeStepper']]],
-  ['evaluate_19',['evaluate',['../classControlBasis.html#a926fd0a73543e43401d68b496ea6272a',1,'ControlBasis::evaluate()'],['../classBSpline0.html#a46dffd701e904423e3160b86c27fb48e',1,'BSpline0::evaluate()'],['../classBSpline2nd.html#aa4ab22b2e004aee9ad01149119a6b5d6',1,'BSpline2nd::evaluate()']]],
+  ['evaluate_19',['evaluate',['../classControlBasis.html#a926fd0a73543e43401d68b496ea6272a',1,'ControlBasis::evaluate()'],['../classBSpline2nd.html#aa4ab22b2e004aee9ad01149119a6b5d6',1,'BSpline2nd::evaluate()'],['../classBSpline0.html#a46dffd701e904423e3160b86c27fb48e',1,'BSpline0::evaluate()']]],
   ['evalweightedcost_20',['evalWeightedCost',['../classTimeStepper.html#a0112687423aeee33982111f3ddcb4f80',1,'TimeStepper']]],
   ['evalweightedcost_5fdiff_21',['evalWeightedCost_diff',['../classTimeStepper.html#aaa5b164d39a15a50a40f8db5825bb98e',1,'TimeStepper']]],
-  ['evolvebwd_22',['evolvebwd',['../classTimeStepper.html#a7893cfa005fac0830ea331cbbe6b0dde',1,'TimeStepper::evolveBWD()'],['../classExplEuler.html#a5e41f719217a8d4b1b71c48ce3b2663f',1,'ExplEuler::evolveBWD()'],['../classImplMidpoint.html#a9a8cc0c2876fc03c151dca7a2fd04846',1,'ImplMidpoint::evolveBWD()'],['../classCompositionalImplMidpoint.html#abd01c6fbee03fe29d75a9356e9979419',1,'CompositionalImplMidpoint::evolveBWD()'],['../classPetscTS.html#aabef4da8e23b18a422a57970e51e765b',1,'PetscTS::evolveBWD()']]],
-  ['evolvefwd_23',['evolvefwd',['../classTimeStepper.html#a983a7d5b2c04dfb04caaead7bf5b9a49',1,'TimeStepper::evolveFWD()'],['../classExplEuler.html#aa0eaac3cc901b02aa6e7a3f6105c9e71',1,'ExplEuler::evolveFWD()'],['../classImplMidpoint.html#a28749cf0676ac6094fe147691404ba77',1,'ImplMidpoint::evolveFWD()'],['../classCompositionalImplMidpoint.html#a9ddba7725c23285f47ac42c1fb63cd78',1,'CompositionalImplMidpoint::evolveFWD()'],['../classPetscTS.html#ae06a97fec4a04c9f80ffb6eda5940fe2',1,'PetscTS::evolveFWD()']]],
+  ['evolvebwd_22',['evolveBWD',['../classTimeStepper.html#a7893cfa005fac0830ea331cbbe6b0dde',1,'TimeStepper::evolveBWD()'],['../classExplEuler.html#a5e41f719217a8d4b1b71c48ce3b2663f',1,'ExplEuler::evolveBWD()'],['../classImplMidpoint.html#a9a8cc0c2876fc03c151dca7a2fd04846',1,'ImplMidpoint::evolveBWD()'],['../classCompositionalImplMidpoint.html#abd01c6fbee03fe29d75a9356e9979419',1,'CompositionalImplMidpoint::evolveBWD()'],['../classPetscTS.html#aabef4da8e23b18a422a57970e51e765b',1,'PetscTS::evolveBWD()']]],
+  ['evolvefwd_23',['evolveFWD',['../classTimeStepper.html#a983a7d5b2c04dfb04caaead7bf5b9a49',1,'TimeStepper::evolveFWD()'],['../classExplEuler.html#aa0eaac3cc901b02aa6e7a3f6105c9e71',1,'ExplEuler::evolveFWD()'],['../classImplMidpoint.html#a28749cf0676ac6094fe147691404ba77',1,'ImplMidpoint::evolveFWD()'],['../classCompositionalImplMidpoint.html#a9ddba7725c23285f47ac42c1fb63cd78',1,'CompositionalImplMidpoint::evolveFWD()'],['../classPetscTS.html#ae06a97fec4a04c9f80ffb6eda5940fe2',1,'PetscTS::evolveFWD()']]],
   ['exitwitherror_24',['exitWithError',['../classMPILogger.html#a9e98ee13b8061273b5d89c70f9c5118a',1,'MPILogger']]],
-  ['expectedenergy_25',['expectedenergy',['../classMasterEq.html#aae5fbd62a0766d20ec823a001da6f570',1,'MasterEq::expectedEnergy()'],['../classOscillator.html#a3382fadf8efb599c9757e6f273084237',1,'Oscillator::expectedEnergy(const Vec x)']]],
+  ['expectedenergy_25',['expectedEnergy',['../classMasterEq.html#aae5fbd62a0766d20ec823a001da6f570',1,'MasterEq::expectedEnergy()'],['../classOscillator.html#a3382fadf8efb599c9757e6f273084237',1,'Oscillator::expectedEnergy(const Vec x)']]],
   ['expectedenergy_5fdiff_26',['expectedEnergy_diff',['../classOscillator.html#ae8eb7f99ab26c7cd015ed4691775dca5',1,'Oscillator']]],
   ['expleuler_27',['ExplEuler',['../classExplEuler.html#a5943ad4bf6b88a413679a7dbd22c20f0',1,'ExplEuler']]]
 ];

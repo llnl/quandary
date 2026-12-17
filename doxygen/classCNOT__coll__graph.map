@@ -1,5 +1,5 @@
 <map id="CNOT" name="CNOT">
-<area shape="rect" id="Node000001" title="Controlled&#45;NOT (CNOT) gate implementation." alt="" coords="5,79,64,104"/>
-<area shape="rect" id="Node000002" href="$classGate.html" title="Base class for quantum gate operations." alt="" coords="8,5,61,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="37,44,37,79,32,79,32,44"/>
+<area shape="rect" id="Node000001" title="Controlled&#45;NOT (CNOT) gate implementation." alt="" coords="5,81,64,109"/>
+<area shape="rect" id="Node000002" href="$classGate.html" title="Base class for quantum gate operations." alt="" coords="8,5,61,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="36,47,37,81,32,80,33,51"/>
 </map>
