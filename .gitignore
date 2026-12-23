@@ -16,3 +16,13 @@ run_dir/
 .spack_env/.spack-env/
 .spack_env/spack.lock
 .benchmarks/
+*data*
+*out*
+*.png
+
+# Claude Code local files (don't commit personal settings)
+.claude/settings.local.json
+.claude/scheduled_tasks.json
+.claude/worktrees/
+.claude/projects/
+
