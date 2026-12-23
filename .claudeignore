@@ -1,0 +1,57 @@
+# Build artifacts and compiled files
+build/
+*.o
+*.so
+*.dylib
+*.a
+*.exe
+*.out
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+*.egg
+
+# Virtual environments and package managers
+.venv*/
+.spack_env*/
+.spack_packages/
+
+# Third-party and submodules
+blt/
+third_party/
+.ci-scripts/uberenv/
+.ci-scripts/radiuss-spack-configs/
+
+# Data files (may be large)
+*.h5
+*.hdf5
+*.dat
+*.bin
+
+# Logs and benchmarks
+*.log
+.benchmarks/
+
+# Generated documentation
+docs/_build/
+docs/sphinx/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+
+# Git
+.git/
+
