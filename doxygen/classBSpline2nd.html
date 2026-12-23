@@ -163,6 +163,8 @@ Public Member Functions</h2></td></tr>
 Protected Member Functions</h2></td></tr>
 <tr class="memitem:a008556fd934ca2792c67dc662eaf0956" id="r_a008556fd934ca2792c67dc662eaf0956"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a008556fd934ca2792c67dc662eaf0956">basisfunction</a> (int id, double t)</td></tr>
 <tr class="memdesc:a008556fd934ca2792c67dc662eaf0956"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate one basis function B_i(tau_i(t)).  <br /></td></tr>
+<tr class="memitem:ac1754709ac89a3a256738729ccb308e3" id="r_ac1754709ac89a3a256738729ccb308e3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1754709ac89a3a256738729ccb308e3">activeIndexRange</a> (double t, int nsplines, int &amp;lmin, int &amp;lmax)</td></tr>
+<tr class="memdesc:ac1754709ac89a3a256738729ccb308e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the (inclusive) range of basis function indices that can possibly be nonzero at time t, clamped to [0, nsplines-1].  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
@@ -254,6 +256,57 @@ Protected Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ac1754709ac89a3a256738729ccb308e3" name="ac1754709ac89a3a256738729ccb308e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1754709ac89a3a256738729ccb308e3">&#9670;&#160;</a></span>activeIndexRange()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BSpline2nd::activeIndexRange </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>nsplines</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;</td>          <td class="paramname"><span class="paramname"><em>lmin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;</td>          <td class="paramname"><span class="paramname"><em>lmax</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Computes the (inclusive) range of basis function indices that can possibly be nonzero at time t, clamped to [0, nsplines-1]. </p>
+<p>Only three basis functions have local support overlapping any given t; this avoids looping over all basis functions in <a class="el" href="#aa4ab22b2e004aee9ad01149119a6b5d6">evaluate</a> and <a class="el" href="#a42d243c8ea885827fce70cbfeb9a0453">derivative</a>. A margin of 1 index is added on each side of the analytically derived window to stay correct under floating-point rounding; <a class="el" href="#a008556fd934ca2792c67dc662eaf0956" title="Evaluate one basis function B_i(tau_i(t)).">basisfunction()</a> itself performs the exact support test, so any extra candidates simply evaluate to zero.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">t</td><td>Time at which to evaluate. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">nsplines</td><td>Total number of basis functions (splines). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">lmin</td><td>First potentially active index. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">lmax</td><td>Last potentially active index. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a008556fd934ca2792c67dc662eaf0956" name="a008556fd934ca2792c67dc662eaf0956"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a008556fd934ca2792c67dc662eaf0956">&#9670;&#160;</a></span>basisfunction()</h2>
 
