@@ -99,10 +99,16 @@ double BSpline2nd::evaluate(const double t, int carrier_freq_id){
         return 0.0;
     }
 
+    const int nsplines = static_cast<int>(params[carrier_freq_id].size());
+
+    // Determine the range of active basis function indices at time t
+    int lmin, lmax;
+    activeIndexRange(t, nsplines, lmin, lmax);
+
+    /* Sum over the active basis functions */
     double sum = 0.0;
-    /* Sum over basis function */
-    for (size_t l = 0; l < params[carrier_freq_id].size(); l++) {
-        if (enforceZeroBoundary && (l <= 1 || l >= params[carrier_freq_id].size() - 2)) {
+    for (int l = lmin; l <= lmax; l++) {
+        if (enforceZeroBoundary && (l <= 1 || l >= nsplines - 2)) {
           continue; // skip first and last two splines (set to zero) so that spline starts and ends at zero 
         }
         double alpha = params[carrier_freq_id][l];
@@ -123,14 +129,28 @@ void BSpline2nd::derivative(const double t, int carrier_freq_id, double* grad, c
         return;
     }
 
-    /* Iterate over basis function */
-    for (size_t l = 0; l < params[carrier_freq_id].size(); l++) {
+    // Determine the range of active basis function indices at time t
+    const int nsplines = static_cast<int>(params[carrier_freq_id].size());
+    int lmin, lmax;
+    activeIndexRange(t, nsplines, lmin, lmax);
+
+    /* Iterate over active basis functions */
+    for (int l = lmin; l <= lmax; l++) {
         if (enforceZeroBoundary){
-            if (l <= 1 || l >= params[carrier_freq_id].size() - 2) continue; // skip first and last two splines (set to zero) so that spline starts and ends at zero
+            if (l <= 1 || l >= nsplines - 2) continue; // skip first and last two splines (set to zero) so that spline starts and ends at zero
         }
-        double Blt = basisfunction(static_cast<int>(l), t);
-        grad[static_cast<int>(l)] += Blt * valbar;
+        double Blt = basisfunction(l, t);
+        grad[l] += Blt * valbar;
     }
+}
+
+void BSpline2nd::activeIndexRange(double t, int nsplines, int& lmin, int& lmax) {
+    /* tau_l(t) = ((t-tstart)/dtknot - l + 0.5)/3 lies in [-1/2,1/2) only for
+     * l in (s-1, s+2], s = (t-tstart)/dtknot, i.e. at most l = k, k+1, k+2 with
+     * k = floor(s). Widen by 1 on each side to guard against round-off. */
+    int k = static_cast<int>(floor((t - tstart) / dtknot));
+    lmin = std::max(0, k - 1);
+    lmax = std::min(nsplines - 1, k + 3);
 }
 
 double BSpline2nd::basisfunction(int id, double t){

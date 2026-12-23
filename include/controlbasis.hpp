@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <vector>
+#include <algorithm>
 #include <cassert>
 #include "util.hpp"
 #pragma once
@@ -172,6 +173,23 @@ class BSpline2nd : public ControlBasis {
          * @return double Value of the basis function.
          */
         double basisfunction(int id, double t);
+
+        /**
+         * @brief Computes the (inclusive) range of basis function indices that can possibly
+         * be nonzero at time t, clamped to [0, nsplines-1].
+         *
+         * Only three basis functions have local support overlapping
+         * any given t; this avoids looping over all basis functions in @ref evaluate and
+         * @ref derivative. A margin of 1 index is added on each side of the analytically
+         * derived window to stay correct under floating-point rounding; basisfunction()
+         * itself performs the exact support test, so any extra candidates simply evaluate to zero.
+         *
+         * @param t Time at which to evaluate.
+         * @param nsplines Total number of basis functions (splines).
+         * @param[out] lmin First potentially active index.
+         * @param[out] lmax Last potentially active index.
+         */
+        void activeIndexRange(double t, int nsplines, int& lmin, int& lmax);
 
     public:
         /**
