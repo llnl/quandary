@@ -185,6 +185,7 @@ It is therefore recommended to utilize the python interface only for smaller sys
     gate_rot_freq       # Specify frequencies to rotate a target gate (one per oscillator). Default: no rotation (0.0 for each oscillator)
 
     # Control pulse options
+    control_enabled       # Switch to enable control pulses. Default: True
     pcof0               # Optional: Pass an initial vector of control parameters. Default: none
     pcof0_filename      # Optional: Load initial control parameter vector from a file. Default: none
     randomize_init_ctrl # Randomize the initial control parameters (will be ignored if pcof0 or pcof0_filename are given). Default: True
@@ -197,6 +198,15 @@ It is therefore recommended to utilize the python interface only for smaller sys
     carrier_frequency   # Carrier frequencies for each oscillator. List[List[float]]. Default will be computed based on Hsys.
     cw_amp_thres        # Threshold to ignore carrier wave frequencies whose growth rate is below this value. Default: 1e-7
     cw_prox_thres       # Threshold to distinguish different carrier wave frequencies from each other. Default: 1e-2
+
+    # Optional flux control
+    flux_enabled          # Switch to enable flux control. Default: False
+    flux_initctrl_MHz   # Initial amplitude for the flux control. Float or list. Default: 0.0
+    flux_randomize_init_ctrl  # Randomize the initial flux control parameters (will be ignored if flux_init_amplitude is given). Default: True
+    flux_maxctrl_MHz  # Maximum amplitude for the flux control. Float or list. Default: None
+    flux_nsplines            # Number of Bspline basis functions for the flux control. Default: T/flux_spline_knot_spacing + 2
+    flux_spline_order        # Order of the B-spline basis for the flux control (0 or 2). Default: 2
+    flux_enforce_BC # Bool to let flux control pulses start and end at zero. Default: False
 
     # Optimization options
     maxiter             # Maximum number of optimization iterations. Default 200
@@ -223,16 +233,6 @@ It is therefore recommended to utilize the python interface only for smaller sys
     Internal variables. 
     -------------------
     _ninit                : int  # number of initial conditions that are propagated
-    _lindblad_solver      : bool # Flag to determine whether lindblad solver vs schroedinger solver 
-    _hamiltonian_filename_Hsys : str 
-    _hamiltonian_filename_Hc : str 
-    _gatefilename         : str 
-    _initstatefilename    : str 
-    _initialstate         : List[complex] = field(default_factory=list)
-
-
-    Output parameters, available after Quandary has been executed (simulate or optimze)
-    -----------------------------------------------------
 </code></pre></div>
             </div>
         </div>
