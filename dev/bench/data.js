@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798059401905,
+  "lastUpdate": 1798064624943,
   "repoUrl": "https://github.com/llnl/quandary",
   "entries": {
     "Benchmark": [
@@ -4355,6 +4355,72 @@ window.BENCHMARK_DATA = {
           {
             "name": "test_eval[nlevels_2_2_gradient_lindblad_nproc_4] - Memory",
             "value": 176.79,
+            "unit": "MB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Stefanie Guenther",
+            "username": "steffi7574",
+            "email": "guenther5@llnl.gov"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "9a68d63660de6037d2898983a05b892d692b0139",
+          "message": "Evaluate Bspline2nd basisfunction only on splines with active support. (#157)\n\nFor control parameterizations with 2nd order Bsplines, only three\nBsplines are non-zero at any given time point. Instead of iterating over\nall spline parameters, this iterates only over those three active\nbasis functions. Save guards are included to account for floating point\nroundoff errors.",
+          "timestamp": "2026-12-23T21:54:17Z",
+          "url": "https://github.com/llnl/quandary/commit/9a68d63660de6037d2898983a05b892d692b0139"
+        },
+        "date": 1798064620928,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "test_eval[nlevels_4_4_4_4_simulation_nproc_2] - Time",
+            "value": 0.6653896379284561,
+            "range": "0.16887115558901658",
+            "unit": "seconds"
+          },
+          {
+            "name": "test_eval[nlevels_4_4_4_4_simulation_nproc_2] - Memory",
+            "value": 85.32,
+            "unit": "MB"
+          },
+          {
+            "name": "test_eval[nlevels_32_32_32_32_simulation_nproc_32] - Time",
+            "value": 5.445286801084876,
+            "range": "0.05152000070627202",
+            "unit": "seconds"
+          },
+          {
+            "name": "test_eval[nlevels_32_32_32_32_simulation_nproc_32] - Memory",
+            "value": 4302.43,
+            "unit": "MB"
+          },
+          {
+            "name": "test_eval[nlevels_4_4_4_4_gradient_schroed_nproc_8] - Time",
+            "value": 1.521448498009704,
+            "range": "0.26877967355754434",
+            "unit": "seconds"
+          },
+          {
+            "name": "test_eval[nlevels_4_4_4_4_gradient_schroed_nproc_8] - Memory",
+            "value": 314.38,
+            "unit": "MB"
+          },
+          {
+            "name": "test_eval[nlevels_2_2_gradient_lindblad_nproc_4] - Time",
+            "value": 0.9409082455094904,
+            "range": "0.18102721372068126",
+            "unit": "seconds"
+          },
+          {
+            "name": "test_eval[nlevels_2_2_gradient_lindblad_nproc_4] - Memory",
+            "value": 175.21,
             "unit": "MB"
           }
         ]
